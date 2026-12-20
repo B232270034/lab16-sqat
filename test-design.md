@@ -74,3 +74,7 @@
 | T35 | `finalPrice(70, true, 10)` | 4080 | E5/F2/F5 |
 | T36 | `finalPrice(-1, true, 1)` | IllegalArgumentException | E1/F2/F4 |
 | T37 | `finalPrice(121, true, 1)` | IllegalArgumentException | E6/F2/F4 |
+
+## Нэмэлт шинжийн тест
+
+T38 — groupFareIsNonNegativeAndNeverExceedsIndividualFare. 31316 үрээр 10 000 удаа 0–120 нас, өдрийн хоёр төлөв, 10–10000 хүний бүлгээс сонгоно. Ижил нас, өдөрт бүлгийн үнэ 0-ээс багагүй, ганцаар авах үнээс ихгүй байна. Үнэгүй тасалбарт тэнцүү байхыг зөвшөөрнө.

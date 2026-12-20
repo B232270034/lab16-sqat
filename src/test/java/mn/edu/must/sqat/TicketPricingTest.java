@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -109,5 +110,19 @@ class TicketPricingTest {
     @ValueSource(ints = {-1, 121})
     void finalPriceRejectsInvalidAge(int age) {
         assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(age, true, 1));
+    }
+
+    @Test
+    void groupFareIsNonNegativeAndNeverExceedsIndividualFare() {
+        Random random = new Random(31316L);
+        for (int i = 0; i < 10000; i++) {
+            int age = random.nextInt(121);
+            boolean weekend = random.nextBoolean();
+            int size = random.nextInt(10, 10001);
+            int individual = tp.finalPrice(age, weekend, 1);
+            int group = tp.finalPrice(age, weekend, size);
+            assertTrue(group >= 0 && group <= individual,
+                    () -> "age=" + age + ", weekend=" + weekend + ", size=" + size + ", group=" + group);
+        }
     }
 }
