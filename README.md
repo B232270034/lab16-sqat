@@ -18,6 +18,7 @@ OS name: "linux", version: "6.12.115+deb13.1-amd64", arch: "amd64", family: "uni
 [Тест дизайн](test-design.md) · [JUnit тестүүд](src/test/java/mn/edu/must/sqat/TicketPricingTest.java) · [Үнийн тооцоо](src/main/java/mn/edu/must/sqat/TicketPricing.java)
 
 ## Туршилтын явц
+[PR #1](https://github.com/B232270034/lab16-sqat/pull/1) дээр [8 тест унасан шалгалт](https://github.com/B232270034/lab16-sqat/actions/runs/50632660697) болон [засварын дараах шалгалт](https://github.com/B232270034/lab16-sqat/actions/runs/50632742580) хадгалагдсан. [PR #2](https://github.com/B232270034/lab16-sqat/pull/2) нь PIT хэмжилт, шинжийн тестийг нэгтгэнэ. [Шууд push татгалзсан гаралт](results/direct-push-rejected.txt) · [Шинэ clone дээрх шалгалт](results/mvn-verify-clone.txt).
 
 | Үе | Тест | Унасан | Мөр | Салаа |
 |---|---:|---:|---:|---:|
